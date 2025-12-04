@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Allura&display=swap');
+
+/* --- 1. Continuous Glow Animation for TEXT --- */
+@keyframes diyaGlow {
+    0% {
+        /* Soft, resting glow */
+        text-shadow:
+            0 0 5px #ffeb3b,
+            0 0 10px #ffc107,
+            0 0 20px #ff9800,
+            0 0 30px rgba(255, 152, 0, 0.2);
+    }
+    50% {
+        /* Intense, flickering peak glow (like a brighter flicker) */
+        text-shadow:
+            0 0 15px #ffffff, /* Brighter white core */
+            0 0 35px #ffc107, 
+            0 0 60px #ff9800,
+            0 0 80px rgba(255, 152, 0, 0.5);
+    }
+    100% {
+        /* Return to soft glow */
+        text-shadow:
+            0 0 5px #ffeb3b,
+            0 0 10px #ffc107,
+            0 0 20px #ff9800,
+            0 0 30px rgba(255, 152, 0, 0.2);
+    }
+}
+
+/* --- 2. Diya Flame Flicker Animation (for the flame shape) --- */
+@keyframes flameFlicker {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    25% { transform: scaleY(0.85); opacity: 0.9; }
+    50% { transform: scaleY(1.1); opacity: 1; }
+    75% { transform: scaleY(0.95); opacity: 0.95; }
+}
+
+/* --- 3. Diya Flame Glow Animation (for the light emitted) --- */
+@keyframes flameGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px 5px rgba(255, 200, 0, 0.8), 0 0 25px 10px rgba(255, 140, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 15px 7px rgba(255, 230, 100, 1), 0 0 30px 15px rgba(255, 165, 0, 0.7);
+    }
+}
+
+
+body{
+    /* Use min-height to ensure background covers, but allow content to flow past 100vh */
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    /* Updated font stack: Dancing Script, Great Vibes, and cursive as fallback */
+    font-family:'Dancing Script', 'Great Vibes', 'Allura', cursive, 'Georgia', serif;
+    background-color:#0b1a20; /* Deep Night Blue */
+    color:#fdd835; /* Primary Text: Saffron Gold */
+    font-size: 20px;
+    
+    /* Change to a block layout to allow content to flow normally and stack up */
+    display: block; 
+}
+
+/* Header */
+.header{
+    height: 60px;
+    width: 95%;
+    margin: 20px auto 0 auto; /* Center header horizontally */
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+}
+.text{
+    /* ALIGNING DEVSAM IN ONE LINE */
+    display: flex;
+    align-items: center; 
+    font-size: 30px;  
+    font-weight: bold;
+    /* Ensure the two spans are always displayed inline */
+    display: inline-flex; 
+    gap: 5px; 
+}
+#dev{
+    color: lightgrey;
+}
+#Sam{
+    color: #ffd700; /* Bright Gold */
+}
+ul{
+    list-style:none;
+    display:flex;
+    gap:1.5rem; /* Increased gap for better spacing */
+}
+a{
+    text-decoration:none;
+    color:#fdd835;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+}
+a:hover{
+    background-color: #ff9800; /* Bright Orange on hover */
+    color: #0b1a20; /* Dark text on bright button */
+    font-weight: bold;
+}
+.btn{
+    height: auto;
+    width: auto;
+    color: #0b1a20;
+    background-color: #ffd700; /* Gold button */
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px; /* Pill shape */
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); /* Subtle initial shadow */
+}
+.btn:hover{
+    background-color: #ffb74d; /* Slightly lighter gold */
+    box-shadow: 0 0 20px #ff9800; /* Stronger glow on hover */
+    transform: scale(1.05);
+}
+
+/* Wishing Text Area: Ensures it takes up the rest of the viewport height */
+.wishtext{
+    text-align: center;
+    padding: 20px;
+    /* Calculate remaining height after header, forcing the main content below the fold */
+    min-height: calc(100vh - 100px); /* 100vh - approx header height/margins */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically centers the text within this section */
+    align-items: center;
+    /* Set position relative for the diya to be positioned absolutely inside it */
+    position: relative; 
+}
+
+/* --- Diya Positioning and Styling --- */
+.diya-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center it precisely */
+    z-index: 0; /* Ensures it's behind the text */
+    width: 250px; /* Overall size */
+    height: 250px;
+}
+.diya-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+}
+.diya-flame {
+    position: absolute;
+    top: 30%; /* Position above the diya base */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 60px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; /* Flame shape */
+    background: radial-gradient(circle at 50% 100%, #ffeb3b, #ff9800); /* Inner color */
+    
+    /* Apply flame animation */
+    animation: 
+        flameFlicker 0.8s infinite alternate,
+        flameGlow 3s ease-in-out infinite alternate;
+    
+    /* Ensure the flame scales from the bottom (wick) */
+    transform-origin: bottom; 
+    
+    /* Initial glow for immediate visual feedback */
+    box-shadow: 0 0 10px 5px rgba(255, 200, 0, 0.8), 0 0 25px 10px rgba(255, 140, 0, 0.5);
+}
+
+
+.wishtext h1{
+    font-size: 72px; /* Large and impactful */
+    color:#ffcc80; /* Lighter Gold for the heading */
+    cursor: pointer; /* Indicates it's interactive */
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth animation for pop up */
+    z-index: 1; /* Ensures text is always on top of the diya */
+    
+    /* --- Apply Continuous Glow Animation for text --- */
+    animation: diyaGlow 3s ease-in-out infinite alternate;
+}
+
+/* *** POP UP EFFECT (Scaling remains, glow effect is now handled by keyframes) *** */
+.wishtext h1:hover, .wishtext h1:active {
+    transform: scale(1.08); /* Pop up effect: scales the text 8% larger */
+}
+
+.wishtext p{
+    font-size: 28px;
+    font-style: italic;
+    color: #ffb74d; /* Warm light orange for subtext */
+    margin-top: 10px;
+    letter-spacing: 1px;
+    z-index: 1; /* Ensures subtext is also on top */
+}
+
+/* Main Content Sections: GRID LAYOUT */
+.main{
+    padding: 2rem;
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto; /* Center the grid area below the fold */
+    
+    display: grid; /* Enable grid layout */
+    /* Creates columns that are at least 350px wide and fit the space */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 30px; /* Spacing between the grid items (content blocks) */
+}
+
+/* Styling for the individual content cards inside the grid */
+.main > div{
+    display:flex;
+    gap:15px; /* Gap between image placeholder and text */
+    align-items:center;
+    
+    /* Card styling (kept from previous steps) */
+    padding: 15px; 
+    border-radius: 16px; 
+    box-shadow: 0 0 5px rgba(255, 167, 38, 0.2); 
+    transition: all 0.4s ease;
+    margin-bottom: 0; /* Removed this as grid gap handles spacing */
+}
+
+/* Added hover effect for the entire content row */
+.main > div:hover {
+    box-shadow: 0 0 8px rgba(255, 167, 38, 0.6); 
+    background-color: rgba(255, 255, 255, 0.05); /* Very slight transparent background change on hover */
+}
+
+.img-placeholder{
+    width:160px;
+    height:120px;
+    background: #e65100; /* Deep Saffron/Burnt Orange */
+    border-radius:16px; /* Increased rounding to match container */
+    flex:0 0 160px;
+    /* *** Glowing Box Shadow Effect *** */
+    box-shadow:
+        0 0 10px rgba(255, 167, 38, 0.8),
+        0 0 20px rgba(255, 140, 0, 0.5); 
+    transition: all 0.4s;
+    cursor: pointer;
+}
+.img-placeholder:hover {
+    transform: translateY(-5px); /* Lift on hover */
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.9),
+        0 0 30px rgba(255, 167, 38, 1);
+}
+.txt h2{
+    margin:0 0 .5rem 0;
+    color: #ffd700; /* Bright Gold for headings */
+    font-size: 28px;
+    font-weight: bold;
+}
+.txt p{
+    margin:0;
+    color: #cfd8dc; /* Light Grey for body text (better contrast) */
+    line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width:800px){
+    /* Adjusted styles for mobile view */
+    .header{
+        flex-direction: column;
+        height: auto;
+    }
+    .text{
+        margin-bottom: 10px;
+    }
+    ul{
+        padding: 0;
+        margin-bottom: 15px;
+    }
+    .wishtext h1{
+        font-size: 48px;
+    }
+    .wishtext p{
+        font-size: 20px;
+    }
+    .wishtext {
+        min-height: calc(100vh - 120px); /* Adjust height calculation for smaller screens */
+    }
+    .main{padding:1rem; gap: 20px; width: 95%;}
+    .main > div{
+        flex-direction:column;
+        gap: 1rem;
+        padding: 10px; /* Reduced padding for mobile */
+    }
+    .img-placeholder{
+        width:100%;
+        height: 100px; /* Reduced height for better stacking */
+        flex: 0 0 auto; /* Allow image to flex freely */
+    }
+    .txt h2{
+        font-size: 24px;
+    }
+}

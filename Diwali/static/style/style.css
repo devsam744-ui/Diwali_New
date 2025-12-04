@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Allura&display=swap');
+body{
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    font-family:'Dancing Script', 'Great Vibes', 'Allura', cursive, 'Georgia', serif;
+    background-color:#0b1a20;
+    color:#fdd835;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+.header{
+    height: 60px;
+    width: 95%;
+    margin: 20px auto 0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+}
+.text{
+    display: flex;
+    align-items: center; 
+    font-size: 30px;  
+    font-weight: bold;
+    display: inline-flex; 
+    gap: 5px; 
+}
+#dev{
+    color: lightgrey;
+}
+#Sam{
+    color: #ffd700; /* Bright Gold */
+}
+ul{
+    list-style:none;
+    display:flex;
+    gap:1.5rem; /* Increased gap for better spacing */
+}
+a{
+    text-decoration:none;
+    color:#fdd835;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+}
+a:hover{
+    background-color: #ff9800; /* Bright Orange on hover */
+    color: #0b1a20; /* Dark text on bright button */
+    font-weight: bold;
+}
+.btn{
+    height: auto;
+    width: auto;
+    background-color: #0b1a20;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px; /* Pill shape */
+}
+.wishtext{
+    text-align: center;
+    padding: 20px;
+    min-height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative; 
+}
+@keyframes diyaGlow {
+    0% {
+        /* Soft, resting glow */
+        text-shadow:
+            0 0 5px #ffeb3b,
+            0 0 10px #ffc107,
+            0 0 20px #ff9800,
+            0 0 30px rgba(255, 152, 0, 0.2);
+    }
+    50% {
+        /* Intense, flickering peak glow (like a brighter flicker) */
+        text-shadow:
+            0 0 15px #ffffff, /* Brighter white core */
+            0 0 35px #ffc107, 
+            0 0 60px #ff9800,
+            0 0 80px rgba(255, 152, 0, 0.5);
+    }
+    100% {
+        /* Return to soft glow */
+        text-shadow:
+            0 0 5px #ffeb3b,
+            0 0 10px #ffc107,
+            0 0 20px #ff9800,
+            0 0 30px rgba(255, 152, 0, 0.2);
+    }
+}
+.wishtext h1{
+    font-size: 72px;
+    color:#ffcc80;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 1;
+    animation: diyaGlow 3s ease-in-out infinite alternate;
+}
+.wishtext p{
+    font-size: 28px;
+    font-style: italic;
+    color: #ffb74d;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+.image-placeholder{
+    width:160px;
+    height:120px;
+}
+.main{
+    padding: 2rem;
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 30px;
+}
+.main > div{
+    display:flex;
+    gap:15px;
+    align-items:center;
+    padding: 15px; 
+}
+.main > div:hover {
+    box-shadow: 0 0 8px rgba(255, 167, 38, 0.6); 
+    background-color: rgba(255, 255, 255, 0.05);
+}
